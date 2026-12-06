@@ -1,59 +1,63 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# VokasiWarga
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Web app Laravel 12 + Vue 3 + Inertia untuk demonstrasi pelatihan vokasi gratis dan penyaluran kerja UMKM di Desa Telukagung, Indramayu.
 
-## About Laravel
+## Kebutuhan
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+- PHP 8.2 atau lebih baru dengan ekstensi `zip`, `pdo_mysql`, dan `mbstring`
+- Composer
+- Node.js dan npm
+- XAMPP dengan MySQL/MariaDB
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Menjalankan di XAMPP
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+1. Jalankan **MySQL** dari XAMPP Control Panel. Apache diperlukan bila memakai VirtualHost; jika tidak, server Laravel dapat dijalankan melalui `artisan serve`.
+2. Buat database bernama `vokasiwarga` melalui phpMyAdmin.
+3. Pastikan `.env` memakai koneksi MySQL lokal:
 
-## Learning Laravel
+   ```dotenv
+   DB_CONNECTION=mysql
+   DB_HOST=127.0.0.1
+   DB_PORT=3306
+   DB_DATABASE=vokasiwarga
+   DB_USERNAME=root
+   DB_PASSWORD=
+   ```
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+4. Siapkan akun admin di `.env` sebelum menjalankan seeder:
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+   ```dotenv
+   ADMIN_NAME="Administrator VokasiWarga"
+   ADMIN_EMAIL=admin@vokasiwarga.test
+   ADMIN_PASSWORD=ganti-dengan-password-kuat
+   ```
 
-## Laravel Sponsors
+   Gunakan password lokal yang kuat dan jangan mengirim file `.env` ke repository.
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+5. Jalankan dari folder proyek:
 
-### Premium Partners
+   ```powershell
+   composer install
+   npm install
+   php artisan key:generate
+   php artisan migrate --seed
+   npm run dev
+   ```
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+   Di terminal kedua, jalankan `php artisan serve`, lalu buka `http://127.0.0.1:8000`. Alternatifnya, arahkan VirtualHost Apache XAMPP ke folder `public`.
 
-## Contributing
+   Pada instalasi XAMPP dengan ZIP PHP nonaktif, aktifkan `extension=zip` pada `php.ini` yang digunakan Composer, lalu mulai ulang terminal.
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+## Alur aplikasi
 
-## Code of Conduct
+- Pengunjung dapat mendaftar sebagai pencari kerja atau Mitra UMKM menggunakan email dan/atau nomor HP serta password. Admin tidak dapat mendaftar secara publik; akun admin dibuat dari nilai `ADMIN_EMAIL` dan `ADMIN_PASSWORD` di `.env` ketika seeder dijalankan.
+- Pencari kerja mempelajari materi artikel atau video pada kelas. Setiap materi perlu ditandai selesai sebelum kuis dibuka.
+- Nilai kuis harus sama dengan atau lebih tinggi dari KKM kelas. Sertifikat dibuat setelah lulus; KKM awal 80 dan batas percobaan awal 3 (termasuk percobaan pertama). Admin dapat mengubah keduanya per kelas.
+- Sertifikat dapat digunakan untuk mengirim lamaran ke lowongan UMKM yang sesuai. Pengiriman lamaran dicatat sekali untuk setiap lowongan.
+- Mitra UMKM dapat membuat, mengubah, dan menutup lowongan milik usahanya sendiri pada `/partner`.
+- Admin mengelola materi kelas dan berita desa/wilayah sekitar, mengubah KKM serta batas percobaan per kelas, dan memperbarui status lamaran pada `/admin`. Berita yang sudah diterbitkan tampil di halaman awal dan dashboard; tidak ada berita aktual yang dibuat otomatis.
+- Data kelas dan lowongan yang disediakan seeder adalah data demonstrasi untuk area Telukagung, bukan klaim lowongan nyata.
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+## Pengujian
 
-## Security Vulnerabilities
-
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
-
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+Jalankan `php artisan test` untuk tes fitur. Test menggunakan SQLite in-memory dari konfigurasi PHPUnit; aplikasi lokal tetap memakai MySQL XAMPP dari `.env`.

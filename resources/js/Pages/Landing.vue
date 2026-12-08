@@ -2,8 +2,12 @@
 import { ref } from 'vue';
 import { Head, Link, useForm } from '@inertiajs/vue3';
 
+const logoSrc = '/images/vokasiwarga-logo.png';
 const mode = ref('login');
 const selectedRole = ref('jobseeker');
+const showLoginPassword = ref(false);
+const showRegistrationPassword = ref(false);
+const showPasswordConfirmation = ref(false);
 const form = useForm({
     identifier: '',
     password: '',
@@ -48,8 +52,7 @@ function submit() {
     <div class="landing-shell">
         <header class="landing-nav">
             <a class="brand" href="/">
-                <span class="brand-mark">▤</span>
-                <span>VokasiWarga</span>
+                <img class="brand-logo" :src="logoSrc" alt="VokasiWarga">
             </a>
             <nav>
                 <a href="/">Beranda</a>
@@ -81,7 +84,16 @@ function submit() {
                             <input id="identifier" v-model="form.identifier" autocomplete="username" placeholder="Masukkan nomor HP atau email">
                             <p v-if="form.errors.identifier" class="field-error">{{ form.errors.identifier }}</p>
                             <label for="password">Password</label>
-                            <input id="password" v-model="form.password" type="password" autocomplete="current-password" placeholder="Masukkan password">
+                            <div class="password-field">
+                                <input id="password" v-model="form.password" :type="showLoginPassword ? 'text' : 'password'" autocomplete="current-password" placeholder="Masukkan password">
+                                <button class="password-toggle" type="button" :aria-label="showLoginPassword ? 'Sembunyikan password' : 'Tampilkan password'" :aria-pressed="showLoginPassword" @click="showLoginPassword = !showLoginPassword">
+                                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                                        <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z" />
+                                        <circle cx="12" cy="12" r="3" />
+                                        <path v-if="showLoginPassword" d="m3 3 18 18" />
+                                    </svg>
+                                </button>
+                            </div>
                             <p v-if="form.errors.password" class="field-error">{{ form.errors.password }}</p>
                             <div class="role-options">
                                 <button type="button" :class="{ selected: selectedRole === 'jobseeker' }" @click="chooseRole('jobseeker')">Pencari Kerja</button>
@@ -109,10 +121,28 @@ function submit() {
                             <input id="email" v-model="form.email" type="email" autocomplete="email" placeholder="nama@email.com">
                             <p v-if="form.errors.email" class="field-error">{{ form.errors.email }}</p>
                             <label for="register-password">Password</label>
-                            <input id="register-password" v-model="form.password" type="password" autocomplete="new-password" placeholder="Minimal 8 karakter">
+                            <div class="password-field">
+                                <input id="register-password" v-model="form.password" :type="showRegistrationPassword ? 'text' : 'password'" autocomplete="new-password" placeholder="Minimal 8 karakter">
+                                <button class="password-toggle" type="button" :aria-label="showRegistrationPassword ? 'Sembunyikan password' : 'Tampilkan password'" :aria-pressed="showRegistrationPassword" @click="showRegistrationPassword = !showRegistrationPassword">
+                                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                                        <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z" />
+                                        <circle cx="12" cy="12" r="3" />
+                                        <path v-if="showRegistrationPassword" d="m3 3 18 18" />
+                                    </svg>
+                                </button>
+                            </div>
                             <p v-if="form.errors.password" class="field-error">{{ form.errors.password }}</p>
                             <label for="password-confirmation">Ulangi password</label>
-                            <input id="password-confirmation" v-model="form.password_confirmation" type="password" autocomplete="new-password" placeholder="Ulangi password">
+                            <div class="password-field">
+                                <input id="password-confirmation" v-model="form.password_confirmation" :type="showPasswordConfirmation ? 'text' : 'password'" autocomplete="new-password" placeholder="Ulangi password">
+                                <button class="password-toggle" type="button" :aria-label="showPasswordConfirmation ? 'Sembunyikan password' : 'Tampilkan password'" :aria-pressed="showPasswordConfirmation" @click="showPasswordConfirmation = !showPasswordConfirmation">
+                                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                                        <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z" />
+                                        <circle cx="12" cy="12" r="3" />
+                                        <path v-if="showPasswordConfirmation" d="m3 3 18 18" />
+                                    </svg>
+                                </button>
+                            </div>
                             <label for="domicile">Domisili</label>
                             <input id="domicile" v-model="form.domicile">
                             <template v-if="form.role === 'partner'">
@@ -152,6 +182,6 @@ function submit() {
                 </div>
             </section>
         </main>
-        <footer class="footer"><span>VokasiWarga / SDG 1 · Tanpa Kemiskinan</span><span>Data contoh untuk demonstrasi</span></footer>
+        <footer class="footer"><span class="footer-brand"><span class="footer-logo-surface"><img :src="logoSrc" alt="VokasiWarga"></span><span>/ SDG 1 · Tanpa Kemiskinan</span></span><span>Data contoh untuk demonstrasi</span></footer>
     </div>
 </template>

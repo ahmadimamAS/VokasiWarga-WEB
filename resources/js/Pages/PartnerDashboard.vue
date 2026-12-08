@@ -139,7 +139,7 @@ onUnmounted(() => dashboardPoll?.destroy());
             <span class="eyebrow eyebrow-lime">{{ jobs.length }} LOWONGAN</span>
         </section>
 
-        <section class="content-section">
+        <section id="overview" class="content-section workspace-overview">
             <div class="section-heading"><div><h2>Ringkasan dashboard</h2><p>Aktivitas usaha Anda pada VokasiWarga.</p></div></div>
             <div class="course-grid">
                 <article class="panel"><strong>{{ statistics.courses }}</strong><p class="muted">Kelas dibuat</p></article>
@@ -147,9 +147,31 @@ onUnmounted(() => dashboardPoll?.destroy());
                 <article class="panel"><strong>{{ statistics.applications }}</strong><p class="muted">Pelamar</p></article>
                 <article class="panel"><strong>{{ statistics.participants }}</strong><p class="muted">Peserta pelatihan</p></article>
             </div>
+            <div class="workspace-visual-grid">
+                <article class="panel workspace-chart-card">
+                    <div class="workspace-chart-heading"><div><span class="workspace-chart-icon">↗</span><div><h3>Aktivitas lowongan</h3><p>Status publikasi lowongan usaha</p></div></div></div>
+                    <div class="workspace-progress-track"><span class="workspace-progress-fill" :style="{ width: `${jobs.length ? Math.round((jobs.filter((job) => job.is_active).length / jobs.length) * 100) : 0}%` }"></span></div>
+                    <div class="workspace-chart-legend"><span><i class="legend-dot legend-green"></i>Aktif <strong>{{ jobs.filter((job) => job.is_active).length }}</strong></span><span><i class="legend-dot legend-muted"></i>Nonaktif <strong>{{ jobs.filter((job) => !job.is_active).length }}</strong></span></div>
+                </article>
+                <article class="panel workspace-chart-card">
+                    <div class="workspace-chart-heading"><div><span class="workspace-chart-icon">◷</span><div><h3>Status pelamar</h3><p>Distribusi pelamar pada lowongan Anda</p></div></div></div>
+                    <div class="workspace-status-chart">
+                        <span class="chart-status-sent" :style="{ width: `${applications.length ? (applications.filter((application) => application.status === 'sent').length / applications.length) * 100 : 0}%` }"></span>
+                        <span class="chart-status-processing" :style="{ width: `${applications.length ? (applications.filter((application) => application.status === 'processing').length / applications.length) * 100 : 0}%` }"></span>
+                        <span class="chart-status-accepted" :style="{ width: `${applications.length ? (applications.filter((application) => application.status === 'accepted').length / applications.length) * 100 : 0}%` }"></span>
+                        <span class="chart-status-rejected" :style="{ width: `${applications.length ? (applications.filter((application) => application.status === 'rejected').length / applications.length) * 100 : 0}%` }"></span>
+                    </div>
+                    <div class="workspace-chart-legend">
+                        <span><i class="legend-dot chart-dot-sent"></i>Menunggu <strong>{{ applications.filter((application) => application.status === 'sent').length }}</strong></span>
+                        <span><i class="legend-dot chart-dot-processing"></i>Diproses <strong>{{ applications.filter((application) => application.status === 'processing').length }}</strong></span>
+                        <span><i class="legend-dot chart-dot-accepted"></i>Diterima <strong>{{ applications.filter((application) => application.status === 'accepted').length }}</strong></span>
+                        <span><i class="legend-dot chart-dot-rejected"></i>Ditolak <strong>{{ applications.filter((application) => application.status === 'rejected').length }}</strong></span>
+                    </div>
+                </article>
+            </div>
         </section>
 
-        <section class="content-section">
+        <section id="courses" class="content-section">
             <div class="section-heading"><div><h2>Kelola kelas pelatihan</h2><p>Setelah menyimpan kelas, tambahkan satu atau beberapa materi pada kartu kelas. Peserta wajib menyelesaikan semuanya sebelum kuis terbuka.</p></div></div>
             <form class="panel partner-job-form" @submit.prevent="courseForm.post('/partner/courses')">
                 <label>Judul kelas<input v-model="courseForm.name" maxlength="180"></label>
@@ -270,7 +292,7 @@ onUnmounted(() => dashboardPoll?.destroy());
             </div>
         </section>
 
-        <section class="content-section">
+        <section id="create-job" class="content-section">
             <div class="section-heading"><div><h2>Buat lowongan kerja</h2><p>Lowongan aktif langsung dapat ditemukan oleh pencari kerja yang tersertifikasi.</p></div></div>
             <form class="panel partner-job-form" @submit.prevent="jobForm.post('/partner/jobs')">
                 <label>Kelas keterampilan terkait
@@ -298,7 +320,7 @@ onUnmounted(() => dashboardPoll?.destroy());
             </form>
         </section>
 
-        <section class="content-section">
+        <section id="jobs" class="content-section">
             <div class="section-heading"><div><h2>Lowongan milik usaha</h2><p>Informasi dan status lowongan hanya dapat diubah oleh pemiliknya.</p></div></div>
             <div v-if="jobs.length" class="partner-job-list">
                 <article v-for="job in jobs" :key="job.id" class="panel partner-job-card">
@@ -335,7 +357,7 @@ onUnmounted(() => dashboardPoll?.destroy());
             <p v-else class="empty-state">Anda belum memiliki lowongan. Gunakan formulir di atas untuk menerbitkan lowongan pertama.</p>
         </section>
 
-        <section class="content-section">
+        <section id="applications" class="content-section">
             <div class="section-heading"><div><h2>Kelola pelamar</h2><p>Hanya lamaran pada lowongan milik usaha Anda yang ditampilkan.</p></div></div>
             <div v-if="applications.length" class="table-wrap">
                 <table class="admin-table">

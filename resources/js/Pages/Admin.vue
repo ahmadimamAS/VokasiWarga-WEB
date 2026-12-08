@@ -278,7 +278,7 @@ onUnmounted(() => {
             <div><span class="eyebrow eyebrow-mint">PENGELOLAAN PLATFORM</span><h1>Panel admin</h1><p>Kelola berita desa, materi kelas, evaluasi, dan status lamaran.</p></div>
         </section>
 
-        <section class="content-section">
+        <section id="overview" class="content-section workspace-overview">
             <div class="section-heading"><div><h2>Ringkasan sistem</h2><p>Statistik seluruh aktivitas platform.</p></div></div>
             <div class="course-grid">
                 <article class="panel"><strong>{{ statistics.jobseekers }}</strong><p class="muted">Pencari kerja</p></article>
@@ -288,9 +288,25 @@ onUnmounted(() => {
                 <article class="panel"><strong>{{ statistics.participants }}</strong><p class="muted">Peserta</p></article>
                 <article class="panel"><strong>{{ statistics.applications }}</strong><p class="muted">Lamaran</p></article>
             </div>
+            <div class="workspace-visual-grid">
+                <article class="panel workspace-chart-card">
+                    <div class="workspace-chart-heading"><div><span class="workspace-chart-icon">↗</span><div><h3>Publikasi kelas</h3><p>Perbandingan kelas terbit dan draft</p></div></div></div>
+                    <div class="workspace-progress-track"><span class="workspace-progress-fill" :style="{ width: `${statistics.courses ? Math.round((statistics.published_courses / statistics.courses) * 100) : 0}%` }"></span></div>
+                    <div class="workspace-chart-legend"><span><i class="legend-dot legend-green"></i>Terbit <strong>{{ statistics.published_courses }}</strong></span><span><i class="legend-dot legend-muted"></i>Draft <strong>{{ statistics.courses - statistics.published_courses }}</strong></span></div>
+                </article>
+                <article class="panel workspace-chart-card">
+                    <div class="workspace-chart-heading"><div><span class="workspace-chart-icon">◷</span><div><h3>Status lamaran</h3><p>Distribusi lamaran yang masuk</p></div></div></div>
+                    <div class="workspace-status-chart">
+                        <span v-for="status in statuses" :key="status.value" :class="`chart-status-${status.value}`" :style="{ width: `${applications.length ? (applications.filter((application) => application.status === status.value).length / applications.length) * 100 : 0}%` }"></span>
+                    </div>
+                    <div class="workspace-chart-legend">
+                        <span v-for="status in statuses" :key="status.value"><i class="legend-dot" :class="`chart-dot-${status.value}`"></i>{{ status.label }} <strong>{{ applications.filter((application) => application.status === status.value).length }}</strong></span>
+                    </div>
+                </article>
+            </div>
         </section>
 
-        <section class="content-section">
+        <section id="users" class="content-section">
             <div class="section-heading"><div><h2>Kelola pengguna</h2><p>Tambahkan akun, verifikasi mitra, atau ubah status akun mitra dengan alasan.</p></div></div>
             <form class="panel admin-form-grid" @submit.prevent="userForm.post('/admin/users')">
                 <div class="form-two-columns">
@@ -339,7 +355,7 @@ onUnmounted(() => {
             </div>
         </section>
 
-        <section class="content-section news-management">
+        <section id="news" class="content-section news-management">
             <div class="section-heading"><div><h2>Kelola berita</h2><p>Publikasikan informasi desa maupun berita dari luar dengan sumber yang jelas.</p></div></div>
             <form class="panel admin-form-grid news-compose-form" @submit.prevent="createNewsArticle">
                 <div class="news-compose-heading">
@@ -437,7 +453,7 @@ onUnmounted(() => {
             <p v-else class="empty-state">Belum ada berita. Berita baru akan tampil di dashboard setelah diterbitkan.</p>
         </section>
 
-        <section class="content-section">
+        <section id="courses" class="content-section">
             <div class="section-heading"><div><h2>Tambah kelas pelatihan</h2><p>Buat kelas baru di katalog dengan materi utama dan pengaturan kuis.</p></div></div>
             <form class="panel partner-job-form" @submit.prevent="submitAdminCourse">
                 <label>Judul kelas<input v-model="courseForm.name" maxlength="180"></label>
@@ -461,7 +477,7 @@ onUnmounted(() => {
             </form>
         </section>
 
-        <section class="content-section">
+        <section id="materials" class="content-section">
             <div class="section-heading"><div><h2>Materi pembelajaran per kelas</h2><p>Tambahkan artikel atau tautan video. Peserta harus menyelesaikan seluruh materi sebelum kuis.</p></div></div>
             <div class="admin-course-grid">
                 <article v-for="course in courses" :key="course.id" class="panel material-admin-card">
@@ -566,7 +582,7 @@ onUnmounted(() => {
             </div>
         </section>
 
-        <section class="content-section">
+        <section id="quiz-settings" class="content-section">
             <div class="section-heading"><div><h2>Pengaturan kuis per kelas</h2><p>Nilai lulus menggunakan aturan nilai peserta ≥ KKM.</p></div></div>
             <div class="admin-course-grid">
                 <form v-for="course in courses.filter((item) => item.created_by_role === 'admin')" :key="course.id" class="panel settings-card" @submit.prevent="courseForms[course.id].put(`/admin/courses/${course.id}/quiz-settings`)">
@@ -582,7 +598,7 @@ onUnmounted(() => {
             </div>
         </section>
 
-        <section class="content-section">
+        <section id="jobs" class="content-section">
             <div class="section-heading"><div><h2>Kelola seluruh lowongan UMKM</h2><p>Aktifkan, nonaktifkan, atau hapus lowongan dari seluruh mitra.</p></div></div>
             <form class="panel partner-job-form" @submit.prevent="jobForm.post('/admin/jobs', { preserveScroll: true })">
                 <label>Kelas keterampilan terkait
@@ -635,7 +651,7 @@ onUnmounted(() => {
             <p v-else class="empty-state">Belum ada lowongan UMKM.</p>
         </section>
 
-        <section class="content-section">
+        <section id="applications" class="content-section">
             <div class="section-heading"><div><h2>Kelola status lamaran</h2><p>Perubahan status langsung tersimpan dan terlihat pada profil pencari kerja.</p></div></div>
             <div class="table-wrap">
                 <table class="admin-table">

@@ -7,13 +7,14 @@ Web app Laravel 12 + Vue 3 + Inertia untuk demonstrasi pelatihan vokasi gratis d
 - PHP 8.2 atau lebih baru dengan ekstensi `zip`, `pdo_mysql`, dan `mbstring`
 - Composer
 - Node.js dan npm
-- XAMPP dengan MySQL/MariaDB
+- Laragon dengan MySQL
 
-## Menjalankan di XAMPP
+## Menjalankan di Laragon
 
-1. Jalankan **MySQL** dari XAMPP Control Panel. Apache diperlukan bila memakai VirtualHost; jika tidak, server Laravel dapat dijalankan melalui `artisan serve`.
-2. Buat database bernama `vokasiwarga` melalui phpMyAdmin.
-3. Pastikan `.env` memakai koneksi MySQL lokal:
+1. Jalankan Laragon dan pastikan **MySQL** aktif. Apache hanya diperlukan bila memakai VirtualHost; server Laravel juga dapat dijalankan melalui `artisan serve`.
+2. Pertahankan folder proyek di lokasi saat ini dan buka terminal Laragon dari root proyek.
+3. Untuk instalasi baru, buat database `vokasiwarga`. Untuk proyek dengan data yang sudah ada, pulihkan backup database terlebih dahulu; jangan membuat ulang atau mengosongkan database.
+4. Pastikan `.env` memakai koneksi MySQL lokal:
 
    ```dotenv
    DB_CONNECTION=mysql
@@ -24,7 +25,7 @@ Web app Laravel 12 + Vue 3 + Inertia untuk demonstrasi pelatihan vokasi gratis d
    DB_PASSWORD=
    ```
 
-4. Siapkan akun admin di `.env` sebelum menjalankan seeder:
+5. Siapkan akun admin di `.env` hanya sebelum menjalankan seeder pada instalasi baru:
 
    ```dotenv
    ADMIN_NAME="Administrator VokasiWarga"
@@ -34,7 +35,7 @@ Web app Laravel 12 + Vue 3 + Inertia untuk demonstrasi pelatihan vokasi gratis d
 
    Gunakan password lokal yang kuat dan jangan mengirim file `.env` ke repository.
 
-5. Jalankan dari folder proyek:
+6. Perintah instalasi berikut hanya untuk instalasi baru:
 
    ```powershell
    composer install
@@ -44,9 +45,9 @@ Web app Laravel 12 + Vue 3 + Inertia untuk demonstrasi pelatihan vokasi gratis d
    npm run dev
    ```
 
-   Di terminal kedua, jalankan `php artisan serve`, lalu buka `http://127.0.0.1:8000`. Alternatifnya, arahkan VirtualHost Apache XAMPP ke folder `public`.
+   Untuk pemindahan lingkungan dengan database yang sudah ada, jangan menjalankan ulang `composer install`, `npm install`, `php artisan key:generate`, `php artisan migrate`, atau seeder. Di terminal kedua, jalankan `php artisan serve`, lalu buka `http://127.0.0.1:8000`. Alternatifnya, arahkan VirtualHost Apache Laragon ke folder `public`.
 
-   Pada instalasi XAMPP dengan ZIP PHP nonaktif, aktifkan `extension=zip` pada `php.ini` yang digunakan Composer, lalu mulai ulang terminal.
+   Jika ekstensi ZIP PHP Laragon belum aktif, aktifkan `extension=zip` pada `php.ini` yang digunakan Composer, lalu mulai ulang terminal.
 
 ## Alur aplikasi
 
@@ -60,4 +61,4 @@ Web app Laravel 12 + Vue 3 + Inertia untuk demonstrasi pelatihan vokasi gratis d
 
 ## Pengujian
 
-Jalankan `php artisan test` untuk tes fitur. Test menggunakan SQLite in-memory dari konfigurasi PHPUnit; aplikasi lokal tetap memakai MySQL XAMPP dari `.env`.
+Jalankan `php artisan test` untuk tes fitur. Test menggunakan SQLite in-memory dari konfigurasi PHPUnit; aplikasi lokal memakai MySQL Laragon dari `.env`.
